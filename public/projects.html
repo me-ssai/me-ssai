@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Sai Solanki</title>
+  <meta name="description" content="Architecture and engineering case studies by Sai Solanki: event-driven AI on Azure, Synapse data platforms, real-time systems and self-hosted products, plus live GitHub activity.">
+  <link rel="canonical" href="https://mesai.com.au/projects">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="index.html" aria-label="mesai home">me<span>/</span>sai</a>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-ink btn-sm" href="index.html#contact">Let's talk</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="kicker mono">Projects</p>
+      <h1>Case studies, <em>not screenshots.</em></h1>
+      <p class="sub">What the problem was, how I designed the system, and what it did once it was live. Scroll to the end for what I'm pushing to GitHub right now.</p>
+    </div>
+
+    <div class="wrap" style="padding-bottom:96px">
+      <div class="filters" data-filters="#caseList" role="group" aria-label="Filter projects">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="architecture" aria-pressed="false">Architecture</button>
+        <button data-filter="azure" aria-pressed="false">Azure</button>
+        <button data-filter="data" aria-pressed="false">Data &amp; reporting</button>
+        <button data-filter="ai" aria-pressed="false">AI &amp; automation</button>
+        <button data-filter="product" aria-pressed="false">Products</button>
+      </div>
+
+      <div class="cases" id="caseList">
+        <!-- Customer Service Copilot -->
+        <article class="pcase feat reveal" id="copilot" data-tags="architecture azure ai">
+          <div>
+            <p class="tag mono">Cario · 2023 · architecture &amp; build</p>
+            <h3>Customer Service Copilot</h3>
+            <p class="what">Support teams were reading every ticket, looking up consignments and chasing carriers by hand. I designed an event-driven pipeline that does the first pass for them.</p>
+            <ul>
+              <li>Webhooks drop each ticket onto an Azure Service Bus queue, so spikes never lose a request.</li>
+              <li>Azure Functions classify intent with OpenAI and pick the next action: draft a reply, follow up with a carrier, fetch consignment details or log a note.</li>
+              <li>CRM assistant functions pull customer and shipment context into every decision.</li>
+              <li>Every step is logged to SQL and monitored in Application Insights.</li>
+            </ul>
+          </div>
+          <aside>
+            <span class="mono">Architecture</span>
+            <div class="arch"><span>CRM webhook</span><span>Service Bus queue</span><span class="a">Azure Function + OpenAI</span><span>CRM actions · SQL log</span></div>
+            <span class="mono">Stack</span>
+            <div class="chips"><span>C# / .NET</span><span>Service Bus</span><span>Azure Functions</span><span>OpenAI</span><span>App Insights</span></div>
+          </aside>
+        </article>
+
+        <!-- Data staging -->
+        <article class="pcase reveal" id="staging" data-tags="architecture azure data">
+          <div>
+            <p class="tag mono">Cario · architecture &amp; build</p>
+            <h3>Data Staging &amp; Migration Platform</h3>
+            <p class="what">Customer reporting was slow and competed with production. I designed scheduled staging so analytics ran on its own, fast, purpose-built copy of the data.</p>
+            <ul>
+              <li>Synapse pipelines and Data Factory refresh staging databases on a schedule.</li>
+              <li>Multi-stage ETL through temporary databases, with indexing and structured models tuned for reporting.</li>
+              <li>Supported customer-specific reporting environments and external database deployments.</li>
+            </ul>
+          </div>
+          <aside>
+            <span class="mono">Architecture</span>
+            <div class="arch"><span>Production DB</span><span class="a">Synapse · Data Factory</span><span>Temp DB · transform · index</span><span>Staging → reports</span></div>
+            <span class="mono">Stack</span>
+            <div class="chips"><span>Synapse</span><span>Data Factory</span><span>SQL</span><span>ETL</span></div>
+          </aside>
+        </article>
+
+        <!-- Carbon -->
+        <article class="pcase reveal" id="carbon" data-tags="azure data">
+          <div>
+            <p class="tag mono">University 2020 → Cario production 2022</p>
+            <h3>Australian Carbon Freight Calculator</h3>
+            <p class="what">A university research project that became a live feature: emissions for every freight shipment, calculated as it's booked.</p>
+            <ul>
+              <li>Researched CO₂, NOx and methane factors from government reports and logistics standards, validated in Excel and a Python/Flask API.</li>
+              <li>Rebuilt it as a scalable C#/.NET Azure Function inside the live shipment pipeline.</li>
+              <li>Road distances from Azure Maps and great-circle distance for air legs, following GLEC framework concepts.</li>
+            </ul>
+          </div>
+          <aside>
+            <span class="mono">Architecture</span>
+            <div class="arch"><span>Shipment booked</span><span>Azure Maps · great circle</span><span class="a">Emissions Function</span><span>Per-leg CO₂ · NOx · CH₄</span></div>
+            <span class="mono">Stack</span>
+            <div class="chips"><span>Python · Flask</span><span>C# / .NET</span><span>Azure Functions</span><span>Azure Maps</span><span>PostgreSQL</span></div>
+          </aside>
+        </article>
+
+        <!-- Notifications -->
+        <article class="pcase reveal" id="notifications" data-tags="architecture azure">
+          <div>
+            <p class="tag mono">Cario · 2024 · architecture &amp; build</p>
+            <h3>Real-Time Notification System</h3>
+            <p class="what">Users needed to hear about carrier problems the moment they happened, without refreshing the page.</p>
+            <ul>
+              <li>Built on Azure SignalR Service, so scale and connection management are handled by the platform.</li>
+              <li>Multi-tenant by design: users join SignalR groups based on tenant context.</li>
+              <li>Automated carrier alerts and admin broadcast messages over WebSockets.</li>
+            </ul>
+          </div>
+          <aside>
+            <span class="mono">Architecture</span>
+            <div class="arch"><span>Event in platform</span><span class="a">Azure SignalR</span><span>Tenant groups</span><span>Browser, instantly</span></div>
+            <span class="mono">Stack</span>
+            <div class="chips"><span>C# / .NET</span><span>Azure SignalR</span><span>ABP Framework</span><span>WebSockets</span></div>
+          </aside>
+        </article>
+
+        <!-- Voice agents (current role: no employer name or stack) -->
+        <article class="pcase reveal" id="voice" data-tags="architecture ai">
+          <div>
+            <p class="tag mono">Enterprise project · 2025</p>
+            <h3>AI Voice Agents for Support &amp; Outreach</h3>
+            <p class="what">Phone-based AI agents that handle first-level identity and account requests end to end, plus an outbound calling agent for business development.</p>
+            <ul>
+              <li>Designed the conversation flows, the back-end routing and the guardrails around what the agent can and can't do.</li>
+              <li>Integrated with identity and contact systems to look up, validate and action requests.</li>
+              <li>Built the support screens and tested voice flows end to end.</li>
+            </ul>
+          </div>
+          <aside>
+            <span class="mono">Architecture</span>
+            <div class="arch"><span>Caller</span><span class="a">Voice AI agent</span><span>Validated actions</span><span>Support screens</span></div>
+            <span class="mono">Focus</span>
+            <div class="chips"><span>Voice AI</span><span>Conversation design</span><span>Identity automation</span><span>API integration</span></div>
+          </aside>
+        </article>
+
+        <!-- CtrlValue -->
+        <article class="pcase feat reveal" id="ctrlvalue" data-tags="product azure data">
+          <div>
+            <p class="tag mono">Personal product · 2026 · open source</p>
+            <h3>CtrlValue</h3>
+            <p class="what">A self-hosted wealth operating system: every account, budget, investment and liability in one place, on your own server.</p>
+            <ul>
+              <li>Domain model for accounts, transactions, liabilities, valuations, budgets, categories and workspaces.</li>
+              <li>CSV, OFX and QIF imports with staging, duplicate detection and keyword-based auto-categorisation.</li>
+              <li>Open Banking designs for Basiq and Plaid, behind feature flags.</li>
+              <li>Demo hosted on Azure App Service and Static Web Apps behind Cloudflare, with a demo tenant that never persists changes.</li>
+            </ul>
+            <div class="links">
+              <a class="btn btn-accent btn-sm" href="https://demo.ctrlvalue.com" target="_blank" rel="noopener">Live demo ↗</a>
+              <a class="btn btn-line btn-sm" href="https://github.com/me-ssai/CtrlValue" target="_blank" rel="noopener">Source on GitHub ↗</a>
+            </div>
+          </div>
+          <aside>
+            <span class="mono">Architecture</span>
+            <div class="arch"><span>Angular SPA · Static Web Apps</span><span class="a">.NET 8 API · App Service</span><span>EF Core</span><span>PostgreSQL</span></div>
+            <span class="mono">Stack</span>
+            <div class="chips"><span>.NET 8</span><span>Angular</span><span>PostgreSQL</span><span>EF Core</span><span>Docker</span><span>Azure</span></div>
+          </aside>
+        </article>
+
+        <!-- Private Advisor -->
+        <article class="pcase reveal" id="advisor" data-tags="product ai">
+          <div>
+            <p class="tag mono">Personal product · 2026</p>
+            <h3>Private Advisor</h3>
+            <p class="what">A privacy-first personal intelligence OS. Habits, goals, decisions, finances and news in one local dashboard, with AI that never leaves the machine.</p>
+            <ul>
+              <li>Mobile-first SvelteKit front end, FastAPI back end and SQLite, all running in Docker Compose.</li>
+              <li>Local LLMs through Ollama for daily briefs, weekly reviews, memory search and advisory chats.</li>
+              <li>Pulls net worth and cashflow from CtrlValue's API, and scores RSS news for relevance.</li>
+              <li>Version 2 shipped with 38 API routers across its core modules.</li>
+            </ul>
+          </div>
+          <aside>
+            <span class="mono">Architecture</span>
+            <div class="arch"><span>SvelteKit (mobile)</span><span>FastAPI · SQLite</span><span class="a">Ollama · local LLMs</span><span>CtrlValue API · RSS</span></div>
+            <span class="mono">Stack</span>
+            <div class="chips"><span>SvelteKit</span><span>FastAPI</span><span>SQLite</span><span>Ollama</span><span>Docker Compose</span><span>Tailscale</span></div>
+          </aside>
+        </article>
+
+        <!-- Sai Automates -->
+        <article class="pcase reveal" id="saiautomates" data-tags="product ai">
+          <div>
+            <p class="tag mono">Business · 2026</p>
+            <h3>Sai Automates</h3>
+            <p class="what">My automation practice for Australian small businesses. I built the site, the blog and the workflows behind it.</p>
+            <ul>
+              <li>Lead, quote and invoice follow-ups, onboarding flows and automated weekly reports.</li>
+              <li>Fourteen published guides on automating trades, finance, real estate and recruitment.</li>
+            </ul>
+            <div class="links"><a class="btn btn-line btn-sm" href="https://saiautomates.com.au" target="_blank" rel="noopener">saiautomates.com.au ↗</a></div>
+          </div>
+          <aside>
+            <span class="mono">Stack</span>
+            <div class="chips"><span>n8n</span><span>Make</span><span>Zapier</span><span>Next.js</span><span>Firebase</span></div>
+          </aside>
+        </article>
+      </div>
+    </div>
+
+    <!-- LIVE FROM GITHUB -->
+    <section class="section dark" id="github">
+      <div class="wrap">
+        <div class="sec-head row reveal">
+          <div>
+            <p class="kicker mono">Live from GitHub</p>
+            <h2>What I'm pushing <em>right now.</em></h2>
+            <p class="gh-head mono" style="margin-top:16px"><span class="live"></span><span data-gh-last>checking GitHub…</span></p>
+          </div>
+          <a class="btn btn-line btn-sm" href="https://github.com/me-ssai" target="_blank" rel="noopener">github.com/me-ssai ↗</a>
+        </div>
+        <div class="gh-panel reveal">
+          <div class="heat" data-gh-heatmap>
+            <div class="heat-top">
+              <b><span data-gh-total>…</span> contributions in the last year</b>
+              <span class="heat-legend mono">less <i style="background:#26231f"></i><i style="background:#ffc9b0"></i><i style="background:#ff9a6b"></i><i style="background:#ff6f33"></i><i style="background:#d9400a"></i> more</span>
+            </div>
+            <div class="heat-scroll"><div class="heat-grid"></div></div>
+          </div>
+          <div class="repos" data-gh-repos></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta slim">
+      <div class="wrap">
+        <h2>Want something like this <em>built for you?</em></h2>
+        <p class="cta-sub">Bring the problem. I'll bring the architecture.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent btn-lg" href="mailto:saikiransolankid@gmail.com?subject=Project%20enquiry%20via%20mesai.com.au">Email me <span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="logo sm">me<span>/</span>sai</span>
+      <nav aria-label="Footer"><a href="index.html">Home</a><a href="experience.html">Experience</a><a href="blog.html">Blog</a><a href="https://github.com/me-ssai" target="_blank" rel="noopener">GitHub</a></nav>
+      <span class="mono">© <span id="year">2026</span> Saikiran Solanki · Melbourne</span>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+  <script src="github.js" defer></script>
+</body>
+</html>
