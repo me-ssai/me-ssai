@@ -328,6 +328,7 @@ a.case:hover { transform: translateY(-6px); border-color: var(--accent); }
 /* CV home */
 .cv-head { padding-bottom: 48px; }
 .cv-head h1 { max-width: 22ch; }
+.cv-head h1 em { font-size: 0.6em; display: inline-block; margin-top: 6px; }
 .cv-live { margin-top: 22px; flex-wrap: nowrap; align-items: baseline; }
 .block-title.row { flex-wrap: wrap; }
 .block-title.row .text-link { margin-left: auto; font-size: 0.95rem; }
