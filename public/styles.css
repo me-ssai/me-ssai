@@ -228,6 +228,8 @@ a.case:hover { transform: translateY(-6px); border-color: var(--accent); }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .profile-top h2 { font-size: 1.4rem; margin-top: 16px; position: relative; z-index: 1; }
 .profile-top p { color: var(--on-dark-muted); font-size: 0.92rem; margin-top: 4px; position: relative; z-index: 1; }
+.profile-top .role-now { display: flex; gap: 8px; align-items: baseline; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--dark-line); color: var(--on-dark); font-size: 0.85rem; line-height: 1.4; }
+.role-now .live { flex: none; position: relative; top: -1px; }
 .profile-body { padding: 20px 24px 24px; display: grid; gap: 16px; }
 .avail { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; color: var(--accent-ink); }
 .avail .live { margin-top: 7px; }
