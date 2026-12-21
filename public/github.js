@@ -2,10 +2,10 @@
    Uses the public GitHub REST API (no token) and caches results for 30 minutes. */
 (function () {
   var USER = "me-ssai";
-  var HIDE = { "me-ssai": true, "Problem_01": true, "Problems": true, "New-folder": true, "myapp": true, "github-learning": true, "Problem-solving-": true };
-  var NAMES = { "Inference_engine_assign2": "Inference Engine", "learning-handwriting-recog-ai": "Handwriting Recognition AI", "nextjs-dashboard": "Next.js Dashboard", "psv2csv": "psv2csv", "CtrlValue": "CtrlValue" };
+  var HIDE = { "me-ssai": true, "Problem_01": true, "Problems": true, "New-folder": true, "myapp": true, "github-learning": true, "Problem-solving-": true, "nextjs-dashboard": true, "Inference_engine_assign2": true, "learning-handwriting-recog-ai": true };
+  var NAMES = { "psv2csv": "psv2csv", "CtrlValue": "CtrlValue" };
   var TTL = 30 * 60 * 1000;
-  var DESC = { "nextjs-dashboard": "Full-stack dashboard with auth and server-side data, deployed on Vercel." };
+  var DESC = {};
 
   var LANG = {
     "C#": "#178600", Python: "#3572A5", TypeScript: "#3178c6", JavaScript: "#f1e05a", HTML: "#e34c26",
