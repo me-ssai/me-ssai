@@ -11,7 +11,7 @@
 - Software: C# / .NET, Angular, TypeScript, Python, Node.js
 - AI and automation: OpenAI, local LLMs with Ollama, n8n, Make, Zapier
 
-To talk through an architecture, an Azure build, a data platform or an automation project, use the contact section at https://mesai.com.au/#contact.
+To talk through an architecture, an Azure build, a data platform or an automation project, email hello@saiautomates.com.au.
 
 ## Main pages
 
