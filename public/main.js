@@ -23,6 +23,34 @@
     });
   }
 
+  /* Email links: the browser still opens the visitor's mail app, but if there isn't one
+     nothing visible happens, so also copy the address and show it */
+  var mailNote, mailText, mailAddr;
+  function showMail(address, copied) {
+    if (!mailNote) {
+      mailNote = document.createElement("div");
+      mailNote.className = "mail-note";
+      mailNote.innerHTML = '<div role="status"><p></p><strong></strong></div><button type="button" aria-label="Close">✕</button>';
+      mailText = mailNote.querySelector("p");
+      mailAddr = mailNote.querySelector("strong");
+      mailNote.querySelector("button").addEventListener("click", function () { mailNote.hidden = true; });
+      document.body.appendChild(mailNote);
+    }
+    mailText.textContent = copied ? "Email address copied" : "Email me at";
+    mailAddr.textContent = address;
+    mailNote.hidden = false;
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      var address = decodeURIComponent(a.getAttribute("href").slice(7).split("?")[0]);
+      if (!navigator.clipboard) { showMail(address, false); return; }
+      navigator.clipboard.writeText(address).then(
+        function () { showMail(address, true); },
+        function () { showMail(address, false); }
+      );
+    });
+  });
+
   /* Filters (projects and blog pages) */
   document.querySelectorAll("[data-filters]").forEach(function (group) {
     var target = document.querySelector(group.dataset.filters);
