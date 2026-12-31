@@ -1,0 +1,36 @@
+# Saikiran (Sai) Solanki
+
+> Solutions architect and developer in Melbourne, Australia. Sai designs systems on Microsoft Azure with the people who will use them, then builds them: integrations, data platforms, reporting and AI workflows.
+
+- Current role: Systems Developer / Application Engineer at 5G Networks Australia, since March 2025
+- Previously: Software Developer at Cario Technologies, a logistics and transport software company, November 2022 to February 2025
+- Education: Bachelor of Computer Science, Swinburne University of Technology, 2018 to 2021, majoring in Software Development and Data Science
+- Azure: Functions, Synapse, Data Factory, Service Bus, SignalR, App Service, Static Web Apps, Key Vault, API Management, Application Insights
+- Architecture: event-driven and queue-based systems, multi-tenant design, integration design, data flow and ETL design, migration planning
+- Data and reporting: Power BI, SQL Server, PostgreSQL
+- Software: C# / .NET, Angular, TypeScript, Python, Node.js
+- AI and automation: OpenAI, local LLMs with Ollama, n8n, Make, Zapier
+
+To talk through an architecture, an Azure build, a data platform or an automation project, email hello@saiautomates.com.au.
+
+## Main pages
+
+- [Resume](https://mesai.com.au/): summary, experience, timeline, skills and education
+- [Projects](https://mesai.com.au/projects): case studies covering the problem, the architecture and the stack
+- [Writing](https://mesai.com.au/blog): personal notes on architecture, Azure and building things
+
+## Case studies
+
+- [Customer Service Copilot](https://mesai.com.au/projects#copilot): event-driven pipeline on Azure Service Bus, Azure Functions and OpenAI that reads support tickets, works out intent and takes the next action. Built at Cario, 2023
+- [Data Staging and Migration Platform](https://mesai.com.au/projects#staging): scheduled Synapse and Data Factory pipelines that give customer reporting its own fast copy of the data, away from production. Built at Cario
+- [Australian Carbon Freight Calculator](https://mesai.com.au/projects#carbon): university prototype from 2020 that became a production Azure Function at Cario in 2022, calculating emissions for each leg of a freight shipment
+- [Real-Time Notification System](https://mesai.com.au/projects#notifications): multi-tenant carrier alerts and admin broadcasts on Azure SignalR. Built at Cario, 2024
+- [CtrlValue](https://mesai.com.au/projects#ctrlvalue): open-source, self-hosted personal finance and wealth platform built with .NET 8, Angular and PostgreSQL. Personal product, 2025
+- [Private Advisor](https://mesai.com.au/projects#advisor): privacy-first personal dashboard for habits, goals and finances that runs its AI on local models. Personal product, 2025
+
+## Elsewhere
+
+- [GitHub](https://github.com/me-ssai): public code
+- [CtrlValue source](https://github.com/me-ssai/CtrlValue): repository for the open-source wealth platform
+- [LinkedIn](https://www.linkedin.com/in/saikiran-solanki-20a684158/): professional profile
+- [Sai Automates](https://saiautomates.com.au): Sai's automation practice for Australian small businesses, a separate site
